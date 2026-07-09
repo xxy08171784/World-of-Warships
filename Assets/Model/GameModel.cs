@@ -138,7 +138,7 @@ public class GameModel
 
     private bool CheckWinCondition()
     {
-        // 1. ÐÐÁÐÊýÁ¿¼°²»Áô¿ÕÑéÖ¤
+        // 1.                  Ö¤
         for (int y = 0; y < Height; y++)
         {
             if (GetCurrentRowShipCount(y) != RowCounts[y] || HasEmptyCellsInRow(y)) return false;
@@ -148,13 +148,13 @@ public class GameModel
             if (GetCurrentColShipCount(x) != ColCounts[x] || HasEmptyCellsInCol(x)) return false;
         }
 
-        // 2. ÑéÖ¤Ã»ÓÐÈÎºÎ¶Ô½ÇÏß½Ó´¥
+        // 2.   Ö¤Ã»   ÎºÎ¶Ô½  ß½Ó´ 
         if (!VerifyNoDiagonalShips()) return false;
 
-        // 3. ÑéÖ¤³õÊ¼ÌáÊ¾µÄÐÎ×´Ô¼Êø
+        // 3.   Ö¤  Ê¼  Ê¾    ×´Ô¼  
         if (!VerifyClueShapes()) return false;
 
-        // 4. ÑéÖ¤Õ½½¢Çåµ¥ÊýÁ¿
+        // 4.   Ö¤Õ½   åµ¥    
         if (!VerifyShipsAndInventory()) return false;
 
         return true;

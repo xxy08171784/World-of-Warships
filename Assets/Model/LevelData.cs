@@ -18,10 +18,10 @@ public class LevelData
 {
     public int Width;
     public int Height;
-    public int[] RowCounts;      // Ã¿ĞĞÕ½½¢¸ñ×ÓµÄÄ¿±êÊıÁ¿
-    public int[] ColCounts;      // Ã¿ÁĞÕ½½¢¸ñ×ÓµÄÄ¿±êÊıÁ¿
-    public List<HintData> Hints; // ¹Ø¿¨³õÊ¼ÌáÊ¾
-    public Dictionary<int, int> ShipInventory; // ÆÚÍûµÄÕ½½¢ÅäÖÃ£¬ÀıÈç£º[3¸ñ´¬, 1ËÒ] [2¸ñ´¬, 2ËÒ] [1¸ñ´¬, 3ËÒ]
+    public int[] RowCounts;      // æ¯è¡Œæˆ˜èˆ°æ ¼å­çš„ç›®æ ‡æ•°é‡
+    public int[] ColCounts;      // æ¯åˆ—æˆ˜èˆ°æ ¼å­çš„ç›®æ ‡æ•°é‡
+    public List<HintData> Hints; // å…³å¡åˆå§‹æç¤º
+    public Dictionary<int, int> ShipInventory; // æœŸæœ›çš„æˆ˜èˆ°é…ç½®ï¼Œä¾‹å¦‚ï¼š[3æ ¼èˆ¹, 1è‰˜] [2æ ¼èˆ¹, 2è‰˜] [1æ ¼èˆ¹, 3è‰˜]
 
     public LevelData(int w, int h, int[] rows, int[] cols, List<HintData> hints, Dictionary<int, int> inventory)
     {

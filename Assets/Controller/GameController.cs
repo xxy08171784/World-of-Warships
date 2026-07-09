@@ -9,20 +9,20 @@ public class GameController : MonoBehaviour
 
     private void Start()
     {
-        // 1. ´´½¨²âÊÔ¹Ø¿¨ (°´Í¼Æ¬µÚÒ»Ò³Ê¾Àı£º6x6 Íø¸ñ)
+        // 1. åˆ›å»ºæµ‹è¯•å…³å¡ (æŒ‰å›¾ç‰‡ç¬¬ä¸€é¡µç¤ºä¾‹ï¼š6x6 ç½‘æ ¼)
         LevelData levelData = CreateTestLevel();
 
-        // 2. ÊµÀı»¯Ä£ĞÍ
+        // 2. å®ä¾‹åŒ–æ¨¡å‹
         model = new GameModel(levelData);
 
-        // 3. ¶©ÔÄÊÂ¼ş (¹Û²ìÕßÄ£Ê½)
+        // 3. è®¢é˜…äº‹ä»¶ (è§‚å¯Ÿè€…æ¨¡å¼)
         model.OnCellStateChanged += OnModelCellStateChanged;
         model.OnGameWon += OnGameWon;
 
-        // 4. Éú³É 3D ÆåÅÌÓëÊı×Ö
+        // 4. ç”Ÿæˆ 3D æ£‹ç›˜ä¸æ•°å­—
         gridView.CreateGrid(model.Width, model.Height, model.RowCounts, model.ColCounts, OnUserClickedCell);
 
-        // 5. ³õÊ¼Í¬²½£ºÕâ»áÊ¹×Ô¶¯Éú³ÉµÄ 0 ĞĞË®ÓòºÍ³õÊ¼ÌáÊ¾Æ¬¶ÏË²¼ä¸üĞÂµ½»­ÃæÖĞ
+        // 5. åˆå§‹åŒæ­¥ï¼šè¿™ä¼šä½¿è‡ªåŠ¨ç”Ÿæˆçš„ 0 è¡Œæ°´åŸŸå’Œåˆå§‹æç¤ºç‰‡æ–­ç¬é—´æ›´æ–°åˆ°ç”»é¢ä¸­
         for (int x = 0; x < model.Width; x++)
         {
             for (int y = 0; y < model.Height; y++)
@@ -32,7 +32,7 @@ public class GameController : MonoBehaviour
             }
         }
 
-        // 6. ³õÊ¼»¯ĞĞÁĞÌáÊ¾ÑÕÉ«
+        // 6. åˆå§‹åŒ–è¡Œåˆ—æç¤ºé¢œè‰²
         for (int y = 0; y < model.Height; y++) UpdateRowClueColor(y);
         for (int x = 0; x < model.Width; x++) UpdateColClueColor(x);
     }
@@ -42,23 +42,23 @@ public class GameController : MonoBehaviour
         int width = 6;
         int height = 6;
 
-        // ¶ÔÓ¦ÄúÔ­Í¼ÖĞ×ó²àÊı×ÖºÍÉÏ·½Êı×Ö£º
-        int[] rowCounts = { 2, 0, 4, 1, 1, 2 }; // ×ó²à×ÔÏÂ¶øÉÏµÄÊı×Ö (Ë÷Òı0¶ÔÓ¦×îµ×²ã)
-        int[] colCounts = { 1, 3, 1, 2, 3, 0 }; // ÉÏ·½×Ô×óÍùÓÒµÄÊı×Ö
+        // å¯¹åº”æ‚¨åŸå›¾ä¸­å·¦ä¾§æ•°å­—å’Œä¸Šæ–¹æ•°å­—ï¼š
+        int[] rowCounts = { 2, 0, 4, 1, 1, 2 }; // å·¦ä¾§è‡ªä¸‹è€Œä¸Šçš„æ•°å­— (ç´¢å¼•0å¯¹åº”æœ€åº•å±‚)
+        int[] colCounts = { 1, 3, 1, 2, 3, 0 }; // ä¸Šæ–¹è‡ªå·¦å¾€å³çš„æ•°å­—
 
-        // ÅäÖÃ³õÊ¼ÌáÊ¾£¨°´Í¼Æ¬ÖĞµÚ1Ò³ÒÑ±ê³öµÄÇ±Í§Ô²µã£©
+        // é…ç½®åˆå§‹æç¤ºï¼ˆæŒ‰å›¾ç‰‡ä¸­ç¬¬1é¡µå·²æ ‡å‡ºçš„æ½œè‰‡åœ†ç‚¹ï¼‰
         List<HintData> hints = new List<HintData>
         {
-            // ÔÚ (1, 4) Î»ÖÃ³õÊ¼»¯Ò»¸öÇ±Í§£¨Ô²µã£©ÌáÊ¾
+            // åœ¨ (1, 4) ä½ç½®åˆå§‹åŒ–ä¸€ä¸ªæ½œè‰‡ï¼ˆåœ†ç‚¹ï¼‰æç¤º
             new HintData(1, 4, HintType.Submarine)
         };
 
-        // ¹Ø¿¨ÒªÇóµÄÈ«²¿Õ½½¢Çåµ¥£º[Õ½½¢³¤¶È, ÊıÁ¿]
+        // å…³å¡è¦æ±‚çš„å…¨éƒ¨æˆ˜èˆ°æ¸…å•ï¼š[æˆ˜èˆ°é•¿åº¦, æ•°é‡]
         Dictionary<int, int> inventory = new Dictionary<int, int>
         {
-            { 3, 1 }, // 1 ËÒ 3¸ñÕ½½¢
-            { 2, 2 }, // 2 ËÒ 2¸ñÕ½½¢
-            { 1, 3 }  // 3 ËÒ 1¸ñÕ½½¢
+            { 3, 1 }, // 1 è‰˜ 3æ ¼æˆ˜èˆ°
+            { 2, 2 }, // 2 è‰˜ 2æ ¼æˆ˜èˆ°
+            { 1, 3 }  // 3 è‰˜ 1æ ¼æˆ˜èˆ°
         };
 
         return new LevelData(width, height, rowCounts, colCounts, hints, inventory);
@@ -116,7 +116,7 @@ public class GameController : MonoBehaviour
 
     private void OnGameWon()
     {
-        Debug.Log("¡¾Í¨¹Ø¡¿¹§Ï²ÄãÍê³ÉÁËÕâµÀÃÕÌâ£¡È«²¿¹æÔòĞ£ÑéÍ¨¹ı£¡");
+        Debug.Log("ã€é€šå…³ã€‘æ­å–œä½ å®Œæˆäº†è¿™é“è°œé¢˜ï¼å…¨éƒ¨è§„åˆ™æ ¡éªŒé€šè¿‡ï¼");
     }
 
     private void OnDestroy()

@@ -12,7 +12,7 @@ public class ClueView3D : MonoBehaviour
     {
         targetCount = target;
         textMesh.text = target.ToString();
-        SetCompleted(false); // 默认初始化为黑色
+        SetCompleted(false); // 榛樿鍒濆鍖栦负榛戣壊
     }
 
     public void SetCompleted(bool isCompleted)

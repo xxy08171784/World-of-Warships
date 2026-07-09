@@ -17,7 +17,7 @@ public class GridView3D : MonoBehaviour
         rowClues = new ClueView3D[height];
         colClues = new ClueView3D[width];
 
-        // 1. Éú³É¸ñ×Ó (X-Y Æ½Ãæ)
+        // 1. ç”Ÿæˆæ ¼å­ (X-Y å¹³é¢)
         for (int y = 0; y < height; y++)
         {
             for (int x = 0; x < width; x++)
@@ -32,7 +32,7 @@ public class GridView3D : MonoBehaviour
             }
         }
 
-        // 2. Éú³ÉĞĞÊı×Ö (×ó²à£¬x = -1)
+        // 2. ç”Ÿæˆè¡Œæ•°å­— (å·¦ä¾§ï¼Œx = -1)
         for (int y = 0; y < height; y++)
         {
             Vector3 pos = new Vector3(-1 * spacing, y * spacing, 0);
@@ -42,7 +42,7 @@ public class GridView3D : MonoBehaviour
             rowClues[y] = clueView;
         }
 
-        // 3. Éú³ÉÁĞÊı×Ö (ÉÏ·½£¬y = height)
+        // 3. ç”Ÿæˆåˆ—æ•°å­— (ä¸Šæ–¹ï¼Œy = height)
         for (int x = 0; x < width; x++)
         {
             Vector3 pos = new Vector3(x * spacing, height * spacing, 0);

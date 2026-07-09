@@ -28,16 +28,16 @@ public class CellView3D : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        Debug.Log($"[1.ÎïÀíµã»÷] µã»÷ÁË¸ñ×Ó: {X}, {Y}");
+        Debug.Log($"[1.ç‰©ç†ç‚¹å‡»] ç‚¹å‡»äº†æ ¼å­: {X}, {Y}");
 
         if (eventData.button == PointerEventData.InputButton.Left)
         {
-            Debug.Log("[2.ÊÂ¼ş·¢³ö] ÕıÔÚ·¢ËÍ×ó¼üµã»÷ÊÂ¼ş...");
+            Debug.Log("[2.äº‹ä»¶å‘å‡º] æ­£åœ¨å‘é€å·¦é”®ç‚¹å‡»äº‹ä»¶...");
             OnCellClicked?.Invoke(X, Y, ClickType.LeftClick);
         }
         else if (eventData.button == PointerEventData.InputButton.Right)
         {
-            Debug.Log("[2.ÊÂ¼ş·¢³ö] ÕıÔÚ·¢ËÍÓÒ¼üµã»÷ÊÂ¼ş...");
+            Debug.Log("[2.äº‹ä»¶å‘å‡º] æ­£åœ¨å‘é€å³é”®ç‚¹å‡»äº‹ä»¶...");
             OnCellClicked?.Invoke(X, Y, ClickType.RightClick);
         }
     }
